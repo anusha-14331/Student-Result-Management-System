@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Result Management System</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<header class="app-header">
+  <div class="container">
+    <h1>Student Result Management System</h1>
+    <p class="subtitle">Add marks, auto-calculate results, and save student records.</p>
+  </div>
+</header>
+
+<main class="container">
+  <div class="grid">
+    <section class="card">
+      <h2>Add / Update Student</h2>
+
+      <form id="studentForm" novalidate>
+        <label for="name">Student Name</label>
+        <input id="name" type="text" placeholder="e.g., Alex Johnson" />
+
+        <div class="row">
+          <div class="col">
+            <label for="rollNumber">Roll Number</label>
+            <input id="rollNumber" type="text" placeholder="e.g., 101" />
+          </div>
+          <div class="col">
+            <label for="studentClass">Class</label>
+            <input id="studentClass" type="text" placeholder="e.g., 10" />
+          </div>
+        </div>
+
+        <div class="subjects-header">
+          <h3>Subjects & Marks</h3>
+          <button id="addSubjectBtn" class="btn btn-secondary" type="button">+ Add Subject</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+            <tr>
+              <th style="width: 60%;">Subject</th>
+              <th style="width: 25%;">Mark (0-100)</th>
+              <th style="width: 15%;"></th>
+            </tr>
+            </thead>
+            <tbody id="subjectsBody"></tbody>
+          </table>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn" type="submit">Save Result</button>
+        </div>
+
+        <div id="errorBox" class="error" role="alert" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Final Result</h2>
+
+      <div class="section">
+        <label for="rollLookup">Load by Roll Number</label>
+        <div class="row">
+          <input id="rollLookup" type="text" placeholder="e.g., 101" />
+          <button id="loadResultBtn" class="btn btn-secondary" type="button">Show Result</button>
+        </div>
+      </div>
+
+      <div id="resultArea" class="result-area">
+        <div class="placeholder">
+          Results will appear here after you save or load a student.
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <span>Mini Project • Java Backend • HTML/CSS/JS Frontend</span>
+  </div>
+</footer>
+
+<script src="/app.js" defer></script>
+</body>
+</html>
+
